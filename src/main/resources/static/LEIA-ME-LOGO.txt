@@ -1,0 +1,25 @@
+==========================================
+  COMO ADICIONAR O LOGO DO IFES
+==========================================
+
+1. Baixe o logo oficial do IFES no site oficial:
+   https://www.ifes.edu.br/
+
+2. Salve a imagem como "logo-ifes.png" nesta pasta:
+   src/main/resources/static/
+
+3. A imagem aparecerá automaticamente no header do sistema.
+
+4. Se preferir outro nome ou formato, edite o arquivo index.html:
+   - Procure por: <img src="logo-ifes.png"
+   - Altere para o nome do seu arquivo
+
+==========================================
+  FORMATOS SUPORTADOS
+==========================================
+- PNG (recomendado)
+- JPG
+- SVG (melhor para qualidade)
+
+Tamanho recomendado: 200x60 pixels
+

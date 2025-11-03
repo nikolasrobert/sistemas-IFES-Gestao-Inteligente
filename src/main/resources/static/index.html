@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Escolar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-logo">
+                    <img src="logo-ifes.svg" alt="Logo IFES">
+                </div>
+                <div class="header-text">
+                    <h1>Sistema de Gestão Escolar</h1>
+                    <p>Instituto Federal do Espírito Santo</p>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab active" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab" data-tab="professores" onclick="showTab('professores')">Professores</button>
+            <button class="tab" data-tab="alunos" onclick="showTab('alunos')">Alunos</button>
+            <button class="tab" data-tab="turmas" onclick="showTab('turmas')">Turmas</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Professores</h3>
+                    <p class="stat-number" id="total-professores">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Alunos</h3>
+                    <p class="stat-number" id="total-alunos">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Turmas</h3>
+                    <p class="stat-number" id="total-turmas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Média Geral</h3>
+                    <p class="stat-number" id="media-geral">0.0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professores Tab -->
+        <section id="professores" class="tab-content">
+            <div class="section-header">
+                <h2>Professores</h2>
+                <button class="btn-primary" onclick="abrirModalProfessor()">➕ Novo Professor</button>
+            </div>
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Salário</th>
+                        </tr>
+                    </thead>
+                    <tbody id="professores-table">
+                        <tr><td colspan="3" class="empty">Nenhum professor cadastrado</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Alunos Tab -->
+        <section id="alunos" class="tab-content">
+            <div class="section-header">
+                <h2>Alunos</h2>
+                <button class="btn-primary" onclick="abrirModalAluno()">➕ Novo Aluno</button>
+            </div>
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Matrícula</th>
+                        </tr>
+                    </thead>
+                    <tbody id="alunos-table">
+                        <tr><td colspan="3" class="empty">Nenhum aluno cadastrado</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Turmas Tab -->
+        <section id="turmas" class="tab-content">
+            <div class="section-header">
+                <h2>Turmas</h2>
+                <button class="btn-primary" onclick="abrirModalTurma()">➕ Nova Turma</button>
+            </div>
+            <div class="turmas-grid" id="turmas-grid">
+                <div class="empty-message">Nenhuma turma cadastrada</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Cadastro Professor -->
+    <div id="modal-professor" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modal-professor')">&times;</span>
+            <h2>Cadastrar Professor</h2>
+            <form id="form-professor" onsubmit="cadastrarProfessor(event)">
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="nome-professor" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF *</label>
+                    <input type="text" id="cpf-professor" required>
+                </div>
+                <div class="form-group">
+                    <label>Salário (R$) *</label>
+                    <input type="number" step="0.01" id="salario-professor" required>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro Aluno -->
+    <div id="modal-aluno" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModal('modal-aluno')">&times;</span>
+            <h2>Cadastrar Aluno</h2>
+            <form id="form-aluno" onsubmit="cadastrarAluno(event)">
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="nome-aluno" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF *</label>
+                    <input type="text" id="cpf-aluno" required>
+                </div>
+                <div class="form-group">
+                    <label>Matrícula *</label>
+                    <input type="text" id="mat-aluno" required>
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro Turma -->
+    <div id="modal-turma" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModal('modal-turma')">&times;</span>
+            <h2>Cadastrar Nova Turma</h2>
+            <form id="form-turma" onsubmit="cadastrarTurma(event)">
+                <div class="form-group">
+                    <label>Nome da Disciplina *</label>
+                    <input type="text" id="nome-turma" required placeholder="Ex: Programação Orientada a Objetos">
+                </div>
+                <div class="form-group">
+                    <label>Ano *</label>
+                    <input type="number" id="ano-turma" required min="2020" max="2099" value="2025">
+                </div>
+                <div class="form-group">
+                    <label>Semestre *</label>
+                    <select id="sem-turma" required>
+                        <option value="1">1</option>
+                        <option value="2" selected>2</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Professor *</label>
+                    <select id="prof-turma" required>
+                        <option value="">Selecione um professor...</option>
+                    </select>
+                    <small>Primeiro cadastre professores na aba Professores</small>
+                </div>
+                <div class="form-group">
+                    <label>Alunos *</label>
+                    <div id="alunos-checkboxes" style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 5px; background: #f8f9fa;">
+                        <p style="color: #6c757d;">Carregando alunos...</p>
+                    </div>
+                    <small>Selecione pelo menos um aluno</small>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 5px; border-left: 4px solid #ffc107;">
+                    <p style="color: #856404; font-size: 14px; margin: 0;">
+                        <strong>💡 Nota:</strong> As avaliações podem ser adicionadas depois via API. 
+                        Por enquanto, a turma será criada sem avaliações.
+                    </p>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 20px;">Cadastrar Turma</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes Turma -->
+    <div id="modal-turma-detalhes" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModal('modal-turma-detalhes')">&times;</span>
+            <h2 id="turma-detalhes-titulo">Detalhes da Turma</h2>
+            <div style="margin-bottom: 20px;">
+                <button class="btn-primary" onclick="abrirModalAvaliacao()" id="btn-adicionar-avaliacao" style="display: none;">
+                    ➕ Adicionar Avaliação
+                </button>
+            </div>
+            <div id="turma-detalhes-conteudo"></div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Avaliação -->
+    <div id="modal-avaliacao" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="fecharModal('modal-avaliacao')">&times;</span>
+            <h2>Adicionar Avaliação</h2>
+            <div style="margin-bottom: 20px;">
+                <label>Tipo de Avaliação: *</label>
+                <select id="tipo-avaliacao" onchange="mudarTipoAvaliacao()" required>
+                    <option value="">Selecione...</option>
+                    <option value="prova">Prova</option>
+                    <option value="trabalho">Trabalho</option>
+                </select>
+            </div>
+            
+            <!-- Formulário Prova -->
+            <div id="form-prova" style="display: none;">
+                <form id="form-prova-submit" onsubmit="cadastrarProva(event)">
+                    <div class="form-group">
+                        <label>Nome da Prova *</label>
+                        <input type="text" id="nome-prova" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data da Prova *</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                            <input type="number" id="dia-prova" placeholder="Dia" min="1" max="31" required>
+                            <input type="number" id="mes-prova" placeholder="Mês" min="1" max="12" required>
+                            <input type="number" id="ano-prova" placeholder="Ano" min="2020" max="2099" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Máximo *</label>
+                        <input type="number" step="0.01" id="valor-prova" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Questões *</label>
+                        <input type="number" id="n-questoes-prova" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Notas dos Alunos *</label>
+                        <div id="notas-alunos-prova" style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; border-radius: 5px; background: #f8f9fa;"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Cadastrar Prova</button>
+                </form>
+            </div>
+
+            <!-- Formulário Trabalho -->
+            <div id="form-trabalho" style="display: none;">
+                <form id="form-trabalho-submit" onsubmit="cadastrarTrabalho(event)">
+                    <div class="form-group">
+                        <label>Nome do Trabalho *</label>
+                        <input type="text" id="nome-trabalho" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Data do Trabalho *</label>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                            <input type="number" id="dia-trabalho" placeholder="Dia" min="1" max="31" required>
+                            <input type="number" id="mes-trabalho" placeholder="Mês" min="1" max="12" required>
+                            <input type="number" id="ano-trabalho" placeholder="Ano" min="2020" max="2099" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Valor Máximo *</label>
+                        <input type="number" step="0.01" id="valor-trabalho" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número Máximo de Integrantes *</label>
+                        <input type="number" id="n-integrantes-trabalho" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Grupos *</label>
+                        <input type="number" id="n-grupos-trabalho" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Grupos de Trabalho *</label>
+                        <div id="grupos-trabalho"></div>
+                    </div>
+                    <button type="submit" class="btn-primary">Cadastrar Trabalho</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,40 @@
+<svg width="260" height="120" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <filter id="logoShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/>
+      <feOffset dx="1" dy="1"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.25"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#logoShadow)">
+    <!-- Círculo vermelho -->
+    <circle cx="30" cy="26" r="16" fill="#D62F1C"/>
+
+    <!-- Coluna esquerda (quatro módulos) -->
+    <rect x="14" y="52" width="24" height="24" rx="2" fill="#6FB344"/>
+    <rect x="14" y="82" width="24" height="24" rx="2" fill="#6FB344"/>
+    <rect x="14" y="112" width="24" height="24" rx="2" fill="#6FB344"/>
+
+    <!-- Coluna central -->
+    <rect x="44" y="26" width="24" height="24" rx="2" fill="#6FB344"/>
+    <rect x="44" y="52" width="24" height="24" rx="2" fill="#6FB344"/>
+    <rect x="44" y="82" width="24" height="24" rx="2" fill="#6FB344"/>
+
+    <!-- Coluna direita (apenas módulo superior) -->
+    <rect x="74" y="26" width="24" height="24" rx="2" fill="#6FB344"/>
+
+    <!-- Módulo inferior direito para formar o "F" -->
+    <rect x="44" y="112" width="24" height="24" rx="2" fill="#6FB344"/>
+  </g>
+
+  <!-- Texto oficial -->
+  <text x="120" y="70" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A1A" letter-spacing="0.5">INSTITUTO FEDERAL</text>
+  <text x="120" y="100" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#6FB344" letter-spacing="0.5">ESPÍRITO SANTO</text>
+</svg>

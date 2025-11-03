@@ -1,0 +1,41 @@
+### Arquivo para testar no VS Code com extensão REST Client
+### Ou use no Postman/Insomnia
+
+### Verificar se servidor está rodando
+GET http://localhost:8080/api/estatisticas
+
+### Cadastrar Professor
+POST http://localhost:8080/api/professores
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "cpf": "123.456.789-00",
+  "salario": 5000.00
+}
+
+### Cadastrar Aluno
+POST http://localhost:8080/api/alunos
+Content-Type: application/json
+
+{
+  "nome": "Maria Santos",
+  "cpf": "987.654.321-00",
+  "mat": "M001"
+}
+
+### Listar Professores
+GET http://localhost:8080/api/professores
+
+### Listar Alunos
+GET http://localhost:8080/api/alunos
+
+### Listar Turmas
+GET http://localhost:8080/api/turmas
+
+### Ver Estatísticas
+GET http://localhost:8080/api/estatisticas
+
+### Detalhes de uma Turma (substitua {id} pelo índice)
+GET http://localhost:8080/api/turmas/0
+
